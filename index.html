@@ -35,7 +35,7 @@
       --base-size: 16px;
     }
 
-    body.present-mode {
+    html.present-mode {
       --base-size: 19px;
     }
 
@@ -604,8 +604,9 @@
     .timeline-dot.dot-green { background: var(--green); }
     .timeline-dot.dot-muted { background: #9CA3AF; }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .gallery-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.72rem; color: var(--muted); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .gallery-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.72rem; color: var(--muted); min-width: 0; overflow: hidden; }
+    .gallery-card svg { display: block; width: 100%; max-width: 100%; height: auto; }
 
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
     .info-box { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
@@ -1557,7 +1558,7 @@
       });
 
       btnPresent.addEventListener("click", () => {
-        const active = document.body.classList.toggle("present-mode");
+        const active = document.documentElement.classList.toggle("present-mode");
         btnPresent.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
