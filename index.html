@@ -67,10 +67,21 @@
       font-family: inherit;
     }
 
-    /* Accesibilidad: foco visible y objetivos táctiles >= 44px */
     :focus-visible {
       outline: 3px solid var(--amber);
       outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .btn {
@@ -86,39 +97,29 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
       text-decoration: none;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: #FFFFFF; }
     .btn-primary:hover { background: var(--navy-dark); }
-
-    .btn-amber {
-      background: var(--amber);
-      color: var(--navy-dark);
-    }
+    .btn-amber { background: var(--amber); color: var(--navy-dark); }
     .btn-amber:hover { background: #DDA000; }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--navy);
-      border-color: var(--border);
-    }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border-color: var(--border); }
     .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
-
     .btn-ghost {
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.25);
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-ghost.nav-active {
+      background: var(--amber);
+      color: var(--navy-dark);
+      border-color: var(--amber);
+      font-weight: 700;
+    }
 
     /* Topbar institucional */
     .topbar {
@@ -137,6 +138,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-title {
@@ -169,6 +171,59 @@
       gap: 8px;
     }
 
+    /* Etiqueta permanente de Rol (colores de marca, nunca semáforo) */
+    .role-banner {
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-left: 6px solid var(--blue);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--shadow);
+    }
+    .role-banner-dark {
+      background: var(--navy-dark);
+      border-color: var(--blue);
+      border-left: 6px solid var(--amber);
+      color: #FFFFFF;
+    }
+    .role-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+    .role-banner-dark .role-badge-row {
+      color: #FFFFFF;
+    }
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .role-banner-dark .role-chip {
+      background: var(--blue);
+    }
+    .role-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .role-banner-dark .role-desc {
+      color: #E2E8F0;
+    }
+
     /* Badges de semáforo (siempre icono + texto) */
     .status-badge {
       display: inline-flex;
@@ -189,7 +244,7 @@
     .view.active { display: block; }
 
     /* =========================================================================
-       VISTA #demo (Split screen: Celular Inspector | Panel Autoridad)
+       VISTA #demo (Split screen: Inspector | Autoridad) — SIN CAMBIOS DE DISEÑO
     ========================================================================= */
     .demo-layout {
       max-width: 1680px;
@@ -201,7 +256,6 @@
       align-items: start;
     }
 
-    /* Marco de celular */
     .phone-frame {
       background: #111827;
       border-radius: 36px;
@@ -222,7 +276,7 @@
     .phone-header {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 16px 18px 14px;
+      padding: 14px 18px;
     }
 
     .phone-header-top {
@@ -276,7 +330,6 @@
       margin-top: 2px;
     }
 
-    /* Checklist táctil */
     .check-list {
       display: flex;
       flex-direction: column;
@@ -296,27 +349,12 @@
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .check-item:hover {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-    }
-
+    .check-item:hover { border-color: var(--blue); background: var(--blue-soft); }
     .check-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--navy);
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 20px; height: 20px; accent-color: var(--navy); cursor: pointer; flex-shrink: 0;
     }
+    .check-label { font-size: 0.88rem; font-weight: 600; color: var(--charcoal); }
 
-    .check-label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--charcoal);
-    }
-
-    /* Evidencia fotográfica simulada */
     .photo-preview {
       margin-top: 10px;
       background: var(--blue-soft);
@@ -327,13 +365,8 @@
       align-items: center;
       gap: 12px;
     }
+    .photo-meta { font-size: 0.78rem; color: var(--charcoal); }
 
-    .photo-meta {
-      font-size: 0.78rem;
-      color: var(--charcoal);
-    }
-
-    /* Control de avance */
     .progress-input-row {
       display: flex;
       align-items: center;
@@ -341,189 +374,74 @@
       gap: 12px;
       margin-top: 8px;
     }
-
-    .range-slider {
-      flex: 1;
-      height: 8px;
-      accent-color: var(--navy);
-      cursor: pointer;
-    }
-
+    .range-slider { flex: 1; height: 8px; accent-color: var(--navy); cursor: pointer; }
     .pct-box {
-      min-width: 64px;
-      text-align: center;
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--navy);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
+      min-width: 64px; text-align: center; font-family: var(--font-title);
+      font-weight: 700; font-size: 1.1rem; color: var(--navy);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
     }
 
     .sync-banner {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: none;
-      align-items: center;
-      gap: 8px;
+      padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      display: none; align-items: center; gap: 8px;
     }
     .sync-banner.visible { display: flex; }
     .sync-banner.offline { background: var(--amber-bg); color: #92400E; border: 1px solid var(--amber); }
     .sync-banner.synced { background: var(--green-bg); color: var(--green); border: 1px solid #86EFAC; }
 
-    /* Panel de la Autoridad (derecha) */
-    .panel-col {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .panel-col { display: flex; flex-direction: column; gap: 16px; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      border-left: 5px solid var(--navy);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow); border-left: 5px solid var(--navy);
     }
-
     .kpi-card.kpi-green { border-left-color: var(--green); }
     .kpi-card.kpi-yellow { border-left-color: var(--yellow); }
     .kpi-card.kpi-red { border-left-color: var(--red); }
-
-    .kpi-num {
-      font-family: var(--font-title);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
+    .kpi-num { font-family: var(--font-title); font-size: 2rem; font-weight: 700; color: var(--navy); }
     .kpi-green .kpi-num { color: var(--green); }
     .kpi-yellow .kpi-num { color: var(--yellow); }
     .kpi-red .kpi-num { color: var(--red); }
+    .kpi-label { font-size: 0.84rem; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 
-    .kpi-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .panel-main-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: stretch; }
+    .map-container { background: var(--blue-soft); border: 1px solid #BFDBFE; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .map-svg { width: 100%; height: auto; display: block; }
 
-    .panel-main-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .map-container {
-      background: var(--blue-soft);
-      border: 1px solid #BFDBFE;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      position: relative;
-    }
-
-    .map-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .map-pin {
-      cursor: pointer;
-    }
+    .map-pin { cursor: pointer; }
     .map-pin circle.pin-dot {
       transform-box: fill-box;
       transform-origin: center;
       transition: transform 0.16s ease, stroke-width 0.16s ease;
     }
-    .map-pin:hover circle.pin-dot {
-      transform: scale(1.18);
-    }
+    .map-pin:hover circle.pin-dot { transform: scale(1.18); }
 
     @keyframes pulse-alert {
       0% { transform: scale(1); opacity: 0.9; }
       70% { transform: scale(2.1); opacity: 0; }
       100% { transform: scale(2.1); opacity: 0; }
     }
-
-    .pin-pulse {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulse-alert 1.4s ease-out infinite;
-    }
+    .pin-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-alert 1.4s ease-out infinite; }
 
     .rule-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--charcoal);
+      margin-top: 12px; padding: 10px 12px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.8rem; color: var(--charcoal);
     }
 
-    .alerts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-      max-height: 410px;
-      overflow-y: auto;
-    }
-
-    .alert-card {
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--yellow);
-    }
-    .alert-card.alert-red {
-      background: var(--red-bg);
-      border-color: #FCA5A5;
-      border-left-color: var(--red);
-    }
-
-    .alert-card-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--charcoal);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .alert-card-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .alerts-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; max-height: 410px; overflow-y: auto; }
+    .alert-card { padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--yellow); }
+    .alert-card.alert-red { background: var(--red-bg); border-color: #FCA5A5; border-left-color: var(--red); }
+    .alert-card-title { font-weight: 700; font-size: 0.9rem; color: var(--charcoal); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .alert-card-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
     /* =========================================================================
-       VISTA #portal (Mobile-first, ficha pública para QR)
+       VISTA #portal (Listado mobile-first + Ficha #obra-*)
     ========================================================================= */
     .portal-wrap {
-      max-width: 540px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 16px 16px 40px;
       display: flex;
@@ -531,6 +449,137 @@
       gap: 14px;
     }
 
+    .filter-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: var(--surface);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-select {
+      flex: 1;
+      min-width: 140px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .summary-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .summary-pill strong {
+      display: block;
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+    }
+    .work-card.featured {
+      border: 2px solid var(--navy);
+      border-left: 6px solid var(--amber);
+    }
+
+    .work-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .cat-tag {
+      background: var(--blue-soft);
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .mini-bars {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bar-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill-real { height: 100%; border-radius: 999px; }
+    .bar-fill-plan { height: 100%; background: var(--blue); border-radius: 999px; }
+
+    /* Ficha detalle (#obra-*) */
     .portal-hero {
       background: var(--navy);
       color: #FFFFFF;
@@ -538,195 +587,101 @@
       padding: 18px;
       border-bottom: 4px solid var(--amber);
     }
-
-    .portal-hero h1 {
-      font-size: 1.35rem;
-      margin-top: 8px;
-    }
-
-    .compare-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .bar-row-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 14px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .bar-fill-real {
-      height: 100%;
-      background: var(--red);
-      border-radius: 999px;
-    }
-
-    .bar-fill-plan {
-      height: 100%;
-      background: var(--blue);
-      border-radius: 999px;
-    }
+    .portal-hero h1 { font-size: 1.35rem; margin-top: 8px; }
 
     .timeline {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-left: 3px solid var(--border);
-      padding-left: 16px;
+      list-style: none; padding: 0; margin: 10px 0 0;
+      display: flex; flex-direction: column; gap: 12px;
+      border-left: 3px solid var(--border); padding-left: 16px;
     }
-
-    .timeline-item {
-      position: relative;
-    }
-
+    .timeline-item { position: relative; }
     .timeline-dot {
-      position: absolute;
-      left: -24px;
-      top: 3px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--blue);
-      border: 2px solid #FFFFFF;
+      position: absolute; left: -24px; top: 3px; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--blue); border: 2px solid #FFFFFF;
     }
     .timeline-dot.dot-red { background: var(--red); }
+    .timeline-dot.dot-yellow { background: var(--yellow); }
     .timeline-dot.dot-green { background: var(--green); }
     .timeline-dot.dot-muted { background: #9CA3AF; }
 
-    .gallery-grid {
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .gallery-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.72rem; color: var(--muted); }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .info-box { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .info-box-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .info-box-val { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+    /* =========================================================================
+       VISTA #supervisor (Cola de validación de informes)
+    ========================================================================= */
+    .sup-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sup-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: start;
     }
 
-    .gallery-card {
-      background: var(--bg);
+    .sup-queue-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--muted);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 44px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .info-box {
-      background: var(--bg);
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .info-box-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .info-box-val {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-top: 2px;
-    }
+    .sup-queue-item:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .sup-queue-item.selected { border: 2px solid var(--navy); border-left: 6px solid var(--amber); background: var(--blue-soft); }
 
     /* Modal accesible */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 47, 91, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(11, 47, 91, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal-dialog {
-      background: #FFFFFF;
-      border-radius: 16px;
-      max-width: 440px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      background: #FFFFFF; border-radius: 16px; max-width: 460px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
 
-    .form-group {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-group label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--navy);
-    }
+    .form-group { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
     .form-group input, .form-group textarea, .form-group select {
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
+      min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem;
     }
 
-    .footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      padding: 12px 16px 24px;
-    }
+    .footer-note { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 12px 16px 24px; }
 
-    /* Responsive */
     @media (max-width: 1120px) {
-      .demo-layout {
-        grid-template-columns: 1fr;
-      }
-      .phone-frame {
-        max-width: 420px;
-        margin: 0 auto;
-        width: 100%;
-      }
-      .panel-main-grid {
-        grid-template-columns: 1fr;
-      }
+      .demo-layout { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 420px; margin: 0 auto; width: 100%; }
+      .panel-main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sup-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .topbar {
-        padding: 12px 14px;
-      }
-      .demo-layout {
-        padding: 12px;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
+      .topbar { padding: 12px 14px; }
+      .demo-layout { padding: 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -740,10 +695,12 @@
 </head>
 <body>
 
+  <!-- Región aria-live para anunciar cambios de rol y acciones -->
+  <div id="role-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
   <!-- BARRA SUPERIOR INSTITUCIONAL -->
   <header class="topbar">
     <div class="brand">
-      <!-- Logo SVG ObraClara (casco con visera en forma de ojo) -->
       <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M10 34C10 20.7 19.8 11 32 11C44.2 11 54 20.7 54 34H10Z" fill="#FFFFFF"/>
         <rect x="28" y="7" width="8" height="16" rx="3" fill="#FFFFFF"/>
@@ -759,9 +716,10 @@
       <span class="academic-pill">Datos de ejemplo · Prototipo académico</span>
     </div>
 
-    <nav class="topbar-actions" aria-label="Controles de vista y demostración">
-      <a href="#demo" id="nav-demo" class="btn btn-ghost">Demo en vivo</a>
-      <a href="#portal" id="nav-portal" class="btn btn-ghost">Portal ciudadano</a>
+    <nav class="topbar-actions" aria-label="Navegación por vistas y roles">
+      <a href="#demo" id="nav-demo" class="btn btn-ghost">Demo · Inspector / Autoridad</a>
+      <a href="#supervisor" id="nav-supervisor" class="btn btn-ghost">Supervisor</a>
+      <a href="#portal" id="nav-portal" class="btn btn-ghost">Portal · Ciudadano</a>
       <button type="button" id="btn-present-mode" class="btn btn-ghost" aria-pressed="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
@@ -778,19 +736,32 @@
   </header>
 
   <!-- =========================================================================
-       VISTA 1: #demo (Pantalla dividida: Inspector + Panel de Autoridad)
+       VISTA 1: #demo (Inspector + Autoridad)
   ========================================================================= -->
   <main id="view-demo" class="view" aria-labelledby="demo-heading">
-    <h1 id="demo-heading" class="sr-only" style="position:absolute;left:-9999px;">Demostración interactiva de ObraClara</h1>
+    <h1 id="demo-heading" class="sr-only">Demostración interactiva de ObraClara: Vista de Inspector y Vista de Autoridad</h1>
 
     <div class="demo-layout">
       <!-- IZQUIERDA: CELULAR DEL INSPECTOR -->
-      <section aria-label="App móvil del inspector">
+      <section aria-label="Vista de Inspector">
         <div class="phone-frame">
           <div class="phone-screen">
             <div class="phone-header">
+              <!-- Etiqueta fija de rol: Vista de Inspector -->
+              <div class="role-banner role-banner-dark" style="margin-bottom:10px;padding:8px 12px;">
+                <div class="role-badge-row">
+                  <span class="role-chip">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Vista de Inspector
+                  </span>
+                </div>
+                <div class="role-desc">Inspector: registra el avance en campo</div>
+              </div>
+
               <div class="phone-header-top">
-                <span class="font-title" style="font-weight:700;font-size:1.05rem;">ObraClara · Campo</span>
+                <span class="font-title" style="font-weight:700;font-size:1rem;">ObraClara · Campo</span>
                 <span id="phone-conn-badge" class="offline-pill">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
                   GPS Activo · Listo
@@ -800,7 +771,6 @@
             </div>
 
             <div class="phone-body">
-              <!-- Tarjeta de obra -->
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                   <div>
@@ -817,7 +787,6 @@
                 </div>
               </div>
 
-              <!-- Checklist de 4 puntos -->
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <h2 style="font-size:0.92rem;color:var(--navy);">1. Checklist de inspección</h2>
@@ -831,7 +800,6 @@
                 </div>
               </div>
 
-              <!-- Foto + GPS -->
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                   <h2 style="font-size:0.92rem;color:var(--navy);">2. Evidencia fotográfica</h2>
@@ -843,7 +811,6 @@
                   </button>
                 </div>
                 <div id="photo-preview" class="photo-preview" style="display:none;">
-                  <!-- Ilustración SVG de foto de obra (sin dependencias de red) -->
                   <svg width="64" height="48" viewBox="0 0 80 60" fill="none" aria-label="Foto de ejemplo de aula en construcción">
                     <rect width="80" height="60" rx="6" fill="#DBEAFE"/>
                     <rect x="12" y="24" width="56" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
@@ -859,7 +826,6 @@
                 </div>
               </div>
 
-              <!-- Avance real vs planificado -->
               <div class="card">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <h2 style="font-size:0.92rem;color:var(--navy);">3. Avance real observado</h2>
@@ -874,10 +840,8 @@
                 </div>
               </div>
 
-              <!-- Estado de sincronización -->
               <div id="sync-banner" class="sync-banner" role="status" aria-live="polite"></div>
 
-              <!-- Botón Enviar informe -->
               <button type="button" id="btn-send-report" class="btn btn-amber" style="width:100%;font-size:0.98rem;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/>
@@ -890,8 +854,20 @@
       </section>
 
       <!-- DERECHA: PANEL DE LA AUTORIDAD -->
-      <section class="panel-col" aria-label="Panel de control para autoridades">
-        <!-- Contadores -->
+      <section class="panel-col" aria-label="Vista de Autoridad">
+        <!-- Etiqueta fija de rol: Vista de Autoridad -->
+        <div class="role-banner">
+          <div class="role-badge-row">
+            <span class="role-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
+              </svg>
+              Vista de Autoridad
+            </span>
+          </div>
+          <div class="role-desc">Autoridad: monitorea todas las obras</div>
+        </div>
+
         <div class="kpi-grid">
           <div class="kpi-card">
             <div id="kpi-total" class="kpi-num">9</div>
@@ -921,7 +897,6 @@
         </div>
 
         <div class="panel-main-grid">
-          <!-- Mapa esquemático RD en SVG -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
@@ -936,22 +911,16 @@
             </div>
 
             <div class="map-container">
-              <!-- Mapa esquemático de República Dominicana dibujado en SVG -->
               <svg id="rd-map" class="map-svg" viewBox="0 0 640 360" role="img" aria-label="Mapa esquemático de la República Dominicana con 9 obras de ejemplo">
                 <title>Mapa esquemático de República Dominicana — Obras monitoreadas</title>
-                <!-- Silueta estilizada de RD -->
                 <path d="M98,142 L135,105 L195,88 L268,78 L345,84 L420,104 L490,130 L562,162 L585,186 L565,204 L518,214 L468,216 L418,224 L375,246 L342,240 L292,254 L250,285 L228,318 L195,308 L182,272 L152,248 L112,232 L92,195 Z"
                       fill="#DBEAFE" stroke="#1F5FA8" stroke-width="3" stroke-linejoin="round"/>
-                <!-- Lago Enriquillo esquemático -->
                 <ellipse cx="145" cy="222" rx="18" ry="8" fill="#93C5FD" opacity="0.65"/>
-                <!-- Etiqueta discreta del mapa -->
                 <text x="20" y="340" font-size="11" fill="#4B5563" font-family="Inter, system-ui, sans-serif">Mapa esquemático ilustrativo · 9 obras de ejemplo</text>
-                <!-- Los pines se renderizan por JS -->
                 <g id="map-pins-layer"></g>
               </svg>
             </div>
 
-            <!-- Detalle de obra seleccionada -->
             <div id="map-selected-detail" style="margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);font-size:0.84rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <strong id="sel-name" style="color:var(--navy);">Escuela Básica Los Girasoles</strong>
@@ -960,7 +929,6 @@
               <span id="sel-badge" class="status-badge status-green">A tiempo</span>
             </div>
 
-            <!-- Regla del semáforo configurable -->
             <div class="rule-bar">
               <span>
                 <strong>Regla del semáforo (configurable):</strong>
@@ -979,7 +947,6 @@
             </div>
           </div>
 
-          <!-- Centro de Alertas -->
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h2 style="font-size:1.05rem;color:var(--navy);">Centro de Alertas</h2>
@@ -994,144 +961,146 @@
   </main>
 
   <!-- =========================================================================
-       VISTA 2: #portal (Mobile-first, Ficha ciudadana para el código QR)
+       VISTA 2: #portal (Listado mobile-first de obras en curso)
   ========================================================================= -->
-  <main id="view-portal" class="view" aria-labelledby="portal-heading">
+  <main id="view-portal" class="view" aria-labelledby="portal-list-heading">
     <div class="portal-wrap">
-      <div class="portal-hero">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:0.78rem;font-weight:700;color:var(--amber);letter-spacing:0.04em;">PORTAL CIUDADANO · FICHA PÚBLICA</span>
-          <span class="status-badge status-red">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-            Atrasada
+      <!-- Etiqueta fija de rol: Vista de Ciudadano -->
+      <div class="role-banner">
+        <div class="role-badge-row">
+          <span class="role-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Vista de Ciudadano
           </span>
         </div>
-        <h1 id="portal-heading">Escuela Básica Los Girasoles</h1>
-        <p style="margin:6px 0 0;font-size:0.86rem;color:#CBD5E1;">Código OB-EJ-0418 · Educación Pública · Municipio de Ejemplo</p>
+        <div class="role-desc">Ciudadano: consulta y reporta</div>
       </div>
 
-      <!-- Comparativa de avance -->
-      <section class="card" aria-label="Comparativa de avance">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="font-size:1rem;color:var(--navy);">Avance físico frente al plan</h2>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--red);">-18 puntos de atraso</span>
+      <div>
+        <h1 id="portal-list-heading" style="font-size:1.35rem;color:var(--navy);">Obras Públicas en Curso</h1>
+        <p style="margin:4px 0 0;font-size:0.86rem;color:var(--muted);">Toca cualquier obra para consultar su ficha pública, evidencia y cronograma.</p>
+      </div>
+
+      <!-- Resumen coherente con #demo (9 obras: 6 a tiempo, 2 en riesgo, 1 atrasada) -->
+      <div class="summary-strip" aria-label="Resumen de obras en curso">
+        <div class="summary-pill" style="color:var(--green);">
+          <strong id="portal-cnt-green">6</strong>A tiempo
+        </div>
+        <div class="summary-pill" style="color:var(--yellow);">
+          <strong id="portal-cnt-yellow">2</strong>En riesgo
+        </div>
+        <div class="summary-pill" style="color:var(--red);">
+          <strong id="portal-cnt-red">1</strong>Atrasada
+        </div>
+      </div>
+
+      <!-- Buscador y filtros -->
+      <section class="card filter-panel" aria-label="Buscar y filtrar obras">
+        <label for="portal-search" class="sr-only">Buscar obra por nombre</label>
+        <input type="search" id="portal-search" class="search-input" placeholder="Buscar obra por nombre o municipio..." />
+
+        <div class="filter-row">
+          <select id="portal-filter-status" class="filter-select" aria-label="Filtrar por estado">
+            <option value="all">Estado: Todos</option>
+            <option value="green">A tiempo</option>
+            <option value="yellow">En riesgo</option>
+            <option value="red">Atrasada</option>
+          </select>
+
+          <select id="portal-filter-cat" class="filter-select" aria-label="Filtrar por categoría">
+            <option value="all">Categoría: Todas</option>
+            <option value="Educación">Educación</option>
+            <option value="Vial">Vial</option>
+            <option value="Salud">Salud</option>
+          </select>
         </div>
 
-        <div class="compare-bars">
-          <div>
-            <div class="bar-row-label">
-              <span>Avance real reportado</span>
-              <span style="color:var(--red);">62%</span>
-            </div>
-            <div class="bar-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Avance real 62%">
-              <div class="bar-fill-real" style="width:62%;"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="bar-row-label">
-              <span>Avance planificado a hoy</span>
-              <span style="color:var(--blue);">80%</span>
-            </div>
-            <div class="bar-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Avance planificado 80%">
-              <div class="bar-fill-plan" style="width:80%;"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Datos clave (ficticios) -->
-      <section class="card" aria-label="Datos generales de la obra">
-        <h2 style="font-size:1rem;color:var(--navy);">Información general (ejemplo)</h2>
-        <div class="info-grid">
-          <div class="info-box">
-            <div class="info-box-label">Última inspección</div>
-            <div class="info-box-val">Hoy · Validada en campo</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-label">Presupuesto de ejemplo</div>
-            <div class="info-box-val">RD$ 42.5M (60% ejecutado)</div>
-          </div>
-          <div class="info-box" style="grid-column:1 / -1;">
-            <div class="info-box-label">Contratista asignado</div>
-            <div class="info-box-val">Constructora Ejemplo S.R.L.</div>
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);">
+          <span id="portal-results-count">Mostrando 9 obras en curso</span>
+          <span>Filtro por defecto: En curso</span>
         </div>
       </section>
 
-      <!-- Línea de tiempo de hitos -->
-      <section class="card" aria-label="Cronograma de hitos">
-        <h2 style="font-size:1rem;color:var(--navy);">Hitos del cronograma</h2>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <span class="timeline-dot dot-green" aria-hidden="true"></span>
-            <strong style="font-size:0.88rem;color:var(--navy);">1. Cimentación y zapatas</strong>
-            <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot dot-green" aria-hidden="true"></span>
-            <strong style="font-size:0.88rem;color:var(--navy);">2. Estructura y columnas</strong>
-            <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot dot-red" aria-hidden="true"></span>
-            <strong style="font-size:0.88rem;color:var(--navy);">3. Techado e instalaciones</strong>
-            <div style="font-size:0.8rem;color:var(--red);font-weight:600;">En atraso · 62% real vs 80% plan</div>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot dot-muted" aria-hidden="true"></span>
-            <strong style="font-size:0.88rem;color:var(--muted);">4. Acabados y entrega</strong>
-            <div style="font-size:0.8rem;color:var(--muted);">Pendiente · 0%</div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Galería de 3 fotos de ejemplo -->
-      <section class="card" aria-label="Galería de inspecciones">
-        <h2 style="font-size:1rem;color:var(--navy);">Evidencia fotográfica reciente</h2>
-        <div class="gallery-grid">
-          <div class="gallery-card">
-            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 1: zapatas">
-              <rect width="100" height="64" rx="6" fill="#E2E8F0"/>
-              <rect x="15" y="34" width="70" height="18" fill="#64748B"/>
-              <rect x="22" y="20" width="12" height="14" fill="#0B2F5B"/>
-              <rect x="66" y="20" width="12" height="14" fill="#0B2F5B"/>
-            </svg>
-            <div>Inspección #06<br>Zapatas</div>
-          </div>
-          <div class="gallery-card">
-            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 2: estructura">
-              <rect width="100" height="64" rx="6" fill="#DBEAFE"/>
-              <rect x="18" y="18" width="64" height="34" fill="#FFFFFF" stroke="#1F5FA8" stroke-width="2"/>
-              <line x1="18" y1="35" x2="82" y2="35" stroke="#1F5FA8" stroke-width="2"/>
-            </svg>
-            <div>Inspección #10<br>Columnas</div>
-          </div>
-          <div class="gallery-card">
-            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 3: módulo B">
-              <rect width="100" height="64" rx="6" fill="#FEF3C7"/>
-              <rect x="16" y="24" width="68" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
-              <polygon points="12,24 50,10 88,24" fill="#F2A900"/>
-            </svg>
-            <div>Inspección #14<br>Techado (hoy)</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Botón simulado Reportar un problema -->
-      <button type="button" id="btn-open-report-modal" class="btn btn-primary" style="width:100%;font-size:1rem;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
-        </svg>
-        Reportar un problema (simulado)
-      </button>
+      <!-- Listado de tarjetas -->
+      <section id="portal-works-list" class="works-list" aria-label="Listado de obras"></section>
     </div>
   </main>
 
-  <!-- Modal Reportar problema en #portal -->
+  <!-- =========================================================================
+       VISTA 3: #obra-<id> (Ficha ciudadana individual)
+  ========================================================================= -->
+  <main id="view-detail" class="view" aria-labelledby="detail-heading">
+    <div class="portal-wrap">
+      <!-- Etiqueta fija de rol: Vista de Ciudadano -->
+      <div class="role-banner">
+        <div class="role-badge-row">
+          <span class="role-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Vista de Ciudadano
+          </span>
+        </div>
+        <div class="role-desc">Ciudadano: consulta y reporta</div>
+      </div>
+
+      <div>
+        <button type="button" id="btn-back-portal" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          Volver al listado
+        </button>
+      </div>
+
+      <div id="detail-content"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VISTA 4: #supervisor (Cola de validación de informes)
+  ========================================================================= -->
+  <main id="view-supervisor" class="view" aria-labelledby="sup-heading">
+    <div class="sup-wrap">
+      <!-- Etiqueta fija de rol: Vista de Supervisor -->
+      <div class="role-banner">
+        <div class="role-badge-row">
+          <span class="role-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            Vista de Supervisor
+          </span>
+        </div>
+        <div class="role-desc">Supervisor: valida los informes</div>
+      </div>
+
+      <div>
+        <h1 id="sup-heading" style="font-size:1.35rem;color:var(--navy);">Cola de Informes Pendientes de Validación</h1>
+        <p style="margin:4px 0 0;font-size:0.86rem;color:var(--muted);">Revisa la evidencia enviada desde campo. Al aprobar, el estado se actualiza en el listado ciudadano.</p>
+      </div>
+
+      <div id="sup-live-msg" class="sync-banner" role="status" aria-live="polite"></div>
+
+      <div class="sup-grid">
+        <section class="card" aria-label="Informes enviados por inspectores">
+          <h2 style="font-size:1rem;color:var(--navy);margin-bottom:10px;">Informes en cola (<span id="sup-pending-count">3</span> pendientes)</h2>
+          <div id="sup-queue-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+
+        <section id="sup-detail-card" class="card" aria-label="Detalle del informe seleccionado"></section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Reportar problema en #obra-* -->
   <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
-      <h2 id="modal-title" style="font-size:1.15rem;color:var(--navy);">Reportar incidencia ciudadana</h2>
+      <h2 id="modal-title" style="font-size:1.15rem;color:var(--navy);">Reportar un problema</h2>
       <p style="margin:4px 0 0;font-size:0.84rem;color:var(--muted);">Simulación académica: este formulario no envía datos reales.</p>
       <form id="report-form">
         <div class="form-group">
@@ -1146,9 +1115,19 @@
           <label for="rep-desc">Descripción breve</label>
           <textarea id="rep-desc" rows="3" placeholder="Describe brevemente lo observado..."></textarea>
         </div>
-        <div id="rep-feedback" style="display:none;margin-top:10px;padding:10px;border-radius:8px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:0.86rem;">
-          ¡Reporte simulado registrado! En el sistema real, esto notificaría al supervisor asignado.
+        <div class="form-group">
+          <label>Adjunto de foto (simulado)</label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="btn-sim-attach" class="btn btn-outline" style="font-size:0.84rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+              Adjuntar foto de ejemplo
+            </button>
+            <span id="sim-attach-name" style="font-size:0.8rem;color:var(--muted);">Sin archivo adjunto</span>
+          </div>
         </div>
+        <div id="rep-feedback" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:0.86rem;"></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
           <button type="button" id="btn-close-modal" class="btn btn-outline">Cerrar</button>
           <button type="submit" class="btn btn-amber">Enviar reporte</button>
@@ -1165,8 +1144,10 @@
     (function () {
       "use strict";
 
-      // Datos ficticios iniciales de las 9 obras en el mapa
-      const INITIAL_WORKS = [
+      // =========================================================================
+      // DATOS FICTICIOS DE #demo (9 obras: 6 a tiempo, 2 en riesgo, 1 atrasada)
+      // =========================================================================
+      const INITIAL_DEMO_WORKS = [
         { id: "girasoles", name: "Escuela Básica Los Girasoles", x: 405, y: 196, real: 55, plan: 58, daysAgo: 21, note: "Último reporte hace 21 días (55% vs 58% plan)" },
         { id: "norte1", name: "Centro de Salud Norte (Ej.)", x: 245, y: 112, real: 84, plan: 85, daysAgo: 2, note: "En tiempo · 84% vs 85% plan" },
         { id: "norte2", name: "Tramo Vial Cibao (Ej.)", x: 315, y: 122, real: 70, plan: 80, daysAgo: 4, note: "En riesgo · 70% vs 80% plan (-10 pts)" },
@@ -1178,56 +1159,148 @@
         { id: "central1", name: "Polideportivo Central (Ej.)", x: 315, y: 170, real: 88, plan: 86, daysAgo: 1, note: "En tiempo · 88% vs 86% plan" }
       ];
 
-      let works = JSON.parse(JSON.stringify(INITIAL_WORKS));
+      // =========================================================================
+      // DATOS FICTICIOS DE #portal (9 obras en curso: 6 a tiempo, 2 en riesgo, 1 atrasada)
+      // Escuela Básica Los Girasoles aparece primero y destacada (62% vs 80%, Atrasada)
+      // =========================================================================
+      const INITIAL_PORTAL_WORKS = [
+        {
+          id: "girasoles", name: "Escuela Básica Los Girasoles", code: "OB-EJ-0418",
+          category: "Educación", municipality: "Municipio de Ejemplo",
+          real: 62, plan: 80, status: "red", inProgress: true, featured: true,
+          lastInspection: "12 mar 2025", budget: "RD$ 42.5M (60% ejecutado)",
+          contractor: "Constructora Ejemplo S.R.L."
+        },
+        {
+          id: "norte2", name: "Tramo Vial Cibao (Ej.)", code: "OB-EJ-0209",
+          category: "Vial", municipality: "Municipio Norte (Ej.)",
+          real: 70, plan: 80, status: "yellow", inProgress: true, featured: false,
+          lastInspection: "09 mar 2025", budget: "RD$ 68.0M (67% ejecutado)",
+          contractor: "Vialidad Modelo S.R.L."
+        },
+        {
+          id: "oeste1", name: "Estancia Infantil Valle (Ej.)", code: "OB-EJ-0315",
+          category: "Educación", municipality: "Municipio Oeste (Ej.)",
+          real: 58, plan: 68, status: "yellow", inProgress: true, featured: false,
+          lastInspection: "07 mar 2025", budget: "RD$ 29.4M (55% ejecutado)",
+          contractor: "Edificaciones Valle S.R.L."
+        },
+        {
+          id: "norte1", name: "Centro de Salud Norte (Ej.)", code: "OB-EJ-0104",
+          category: "Salud", municipality: "Municipio Norte (Ej.)",
+          real: 84, plan: 85, status: "green", inProgress: true, featured: false,
+          lastInspection: "11 mar 2025", budget: "RD$ 54.0M (82% ejecutado)",
+          contractor: "Ingeniería Civil Ejemplo S.R.L."
+        },
+        {
+          id: "este1", name: "Acueducto Este (Ej.)", code: "OB-EJ-0512",
+          category: "Salud", municipality: "Municipio Este (Ej.)",
+          real: 91, plan: 90, status: "green", inProgress: true, featured: false,
+          lastInspection: "12 mar 2025", budget: "RD$ 81.2M (89% ejecutado)",
+          contractor: "Hídrica Nacional Ejemplo S.R.L."
+        },
+        {
+          id: "este2", name: "Liceo Costa Azul (Ej.)", code: "OB-EJ-0520",
+          category: "Educación", municipality: "Municipio Este (Ej.)",
+          real: 62, plan: 65, status: "green", inProgress: true, featured: false,
+          lastInspection: "10 mar 2025", budget: "RD$ 47.8M (61% ejecutado)",
+          contractor: "Constructora Ejemplo S.R.L."
+        },
+        {
+          id: "sur1", name: "Puente Río Claro (Ej.)", code: "OB-EJ-0603",
+          category: "Vial", municipality: "Municipio Sur (Ej.)",
+          real: 64, plan: 66, status: "green", inProgress: true, featured: false,
+          lastInspection: "11 mar 2025", budget: "RD$ 95.0M (63% ejecutado)",
+          contractor: "Puentes y Obras Ejemplo S.R.L."
+        },
+        {
+          id: "sur2", name: "Parque Municipal Sur (Ej.)", code: "OB-EJ-0611",
+          category: "Vial", municipality: "Municipio Sur (Ej.)",
+          real: 75, plan: 75, status: "green", inProgress: true, featured: false,
+          lastInspection: "11 mar 2025", budget: "RD$ 18.6M (74% ejecutado)",
+          contractor: "Espacios Públicos Ejemplo S.R.L."
+        },
+        {
+          id: "central1", name: "Polideportivo Central (Ej.)", code: "OB-EJ-0199",
+          category: "Educación", municipality: "Municipio Central (Ej.)",
+          real: 88, plan: 86, status: "green", inProgress: true, featured: false,
+          lastInspection: "12 mar 2025", budget: "RD$ 36.0M (86% ejecutado)",
+          contractor: "Edificaciones Valle S.R.L."
+        }
+      ];
+
+      // Cola de 3 informes pendientes para Vista #supervisor
+      const INITIAL_SUP_QUEUE = [
+        {
+          reportId: "INF-2025-089",
+          workId: "norte2",
+          workName: "Tramo Vial Cibao (Ej.)",
+          inspector: "Inspector #03 (Ejemplo)",
+          date: "12 mar 2025 · 10:15",
+          reportedReal: 80,
+          plan: 80,
+          newStatus: "green",
+          obs: "Asfaltado completado en tramo B; señalización vial instalada y verificada en campo.",
+          state: "pending",
+          comment: ""
+        },
+        {
+          reportId: "INF-2025-090",
+          workId: "oeste1",
+          workName: "Estancia Infantil Valle (Ej.)",
+          inspector: "Inspector #07 (Ejemplo)",
+          date: "12 mar 2025 · 11:40",
+          reportedReal: 66,
+          plan: 68,
+          newStatus: "green",
+          obs: "Cuadrilla reforzada en techado e instalaciones; recupera el ritmo del cronograma.",
+          state: "pending",
+          comment: ""
+        },
+        {
+          reportId: "INF-2025-091",
+          workId: "girasoles",
+          workName: "Escuela Básica Los Girasoles",
+          inspector: "Inspector #02 (Ejemplo)",
+          date: "12 mar 2025 · 14:32",
+          reportedReal: 62,
+          plan: 80,
+          newStatus: "red",
+          obs: "Atraso de 18 puntos en techado del módulo B por falta de suministro eléctrico en zona.",
+          state: "pending",
+          comment: ""
+        }
+      ];
+
+      let demoWorks = JSON.parse(JSON.stringify(INITIAL_DEMO_WORKS));
+      let portalWorks = JSON.parse(JSON.stringify(INITIAL_PORTAL_WORKS));
+      let supQueue = JSON.parse(JSON.stringify(INITIAL_SUP_QUEUE));
+      let selectedSupId = supQueue[0].reportId;
+
       let selectedId = "girasoles";
       let redThreshold = 15;
       let yellowThreshold = 5;
-      let photoTaken = false;
       let isSyncing = false;
       let syncedDemo = false;
+      let currentRoleAnnounced = "";
 
-      // Elementos del DOM
+      // DOM refs
       const viewDemo = document.getElementById("view-demo");
       const viewPortal = document.getElementById("view-portal");
+      const viewDetail = document.getElementById("view-detail");
+      const viewSupervisor = document.getElementById("view-supervisor");
+
       const navDemo = document.getElementById("nav-demo");
+      const navSupervisor = document.getElementById("nav-supervisor");
       const navPortal = document.getElementById("nav-portal");
       const btnPresent = document.getElementById("btn-present-mode");
       const btnReset = document.getElementById("btn-reset-demo");
+      const roleAnnouncer = document.getElementById("role-live-announcer");
 
-      const checks = Array.from(document.querySelectorAll(".insp-check"));
-      const checkCount = document.getElementById("check-count");
-      const btnTakePhoto = document.getElementById("btn-take-photo");
-      const photoPreview = document.getElementById("photo-preview");
-      const photoTimestamp = document.getElementById("photo-timestamp");
-      const progressSlider = document.getElementById("progress-slider");
-      const progressVal = document.getElementById("progress-val");
-      const progressDiffHint = document.getElementById("progress-diff-hint");
-      const btnSendReport = document.getElementById("btn-send-report");
-      const syncBanner = document.getElementById("sync-banner");
-      const phoneConnBadge = document.getElementById("phone-conn-badge");
-      const phoneStatusBadge = document.getElementById("phone-status-badge");
-      const phoneLastReport = document.getElementById("phone-last-report");
-
-      const pinsLayer = document.getElementById("map-pins-layer");
-      const alertsList = document.getElementById("alerts-list");
-      const alertsCount = document.getElementById("alerts-count");
-      const thresholdSelect = document.getElementById("threshold-select");
-
-      // Navegación por hash (#demo / #portal)
-      function syncRoute() {
-        const hash = window.location.hash || "#demo";
-        const isPortal = hash.toLowerCase() === "#portal";
-        viewDemo.classList.toggle("active", !isPortal);
-        viewPortal.classList.toggle("active", isPortal);
-        navDemo.style.background = !isPortal ? "rgba(242,169,0,0.22)" : "rgba(255,255,255,0.12)";
-        navPortal.style.background = isPortal ? "rgba(242,169,0,0.22)" : "rgba(255,255,255,0.12)";
-        btnReset.style.display = isPortal ? "none" : "inline-flex";
-      }
-      window.addEventListener("hashchange", syncRoute);
-      syncRoute();
-
-      // Clasificación por semáforo según regla configurable
-      function getStatus(work) {
+      // =========================================================================
+      // HELPERS DE ESTADO Y BADGES
+      // =========================================================================
+      function getDemoStatus(work) {
         const diff = work.plan - work.real;
         if (diff > redThreshold) return "red";
         if (diff > yellowThreshold) return "yellow";
@@ -1248,14 +1321,79 @@
         return `<span class="status-badge ${m.cls}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">${icon}</svg>${m.label}</span>`;
       }
 
-      // Render del mapa, KPIs y alertas
+      // =========================================================================
+      // ROUTER POR HASH (#demo, #supervisor, #portal, #obra-<id>)
+      // =========================================================================
+      function announceRole(roleText) {
+        if (currentRoleAnnounced !== roleText) {
+          currentRoleAnnounced = roleText;
+          roleAnnouncer.textContent = roleText;
+        }
+      }
+
+      function syncRoute() {
+        const hash = (window.location.hash || "#demo").toLowerCase();
+
+        [viewDemo, viewPortal, viewDetail, viewSupervisor].forEach((v) => v.classList.remove("active"));
+        [navDemo, navSupervisor, navPortal].forEach((n) => n.classList.remove("nav-active"));
+
+        if (hash.startsWith("#obra-")) {
+          const workId = hash.replace("#obra-", "");
+          renderWorkDetail(workId);
+          viewDetail.classList.add("active");
+          navPortal.classList.add("nav-active");
+          btnReset.style.display = "none";
+          announceRole("Vista de Ciudadano: ficha de obra. Ciudadano: consulta y reporta.");
+          window.scrollTo(0, 0);
+        } else if (hash === "#portal") {
+          renderPortalList();
+          viewPortal.classList.add("active");
+          navPortal.classList.add("nav-active");
+          btnReset.style.display = "none";
+          announceRole("Vista de Ciudadano: listado de obras. Ciudadano: consulta y reporta.");
+        } else if (hash === "#supervisor") {
+          renderSupervisor();
+          viewSupervisor.classList.add("active");
+          navSupervisor.classList.add("nav-active");
+          btnReset.style.display = "none";
+          announceRole("Vista de Supervisor. Supervisor: valida los informes.");
+        } else {
+          viewDemo.classList.add("active");
+          navDemo.classList.add("nav-active");
+          btnReset.style.display = "inline-flex";
+          announceRole("Vista de Inspector y Vista de Autoridad.");
+        }
+      }
+
+      window.addEventListener("hashchange", syncRoute);
+
+      // =========================================================================
+      // VISTA #demo (LÓGICA INTACTA)
+      // =========================================================================
+      const checks = Array.from(document.querySelectorAll(".insp-check"));
+      const checkCount = document.getElementById("check-count");
+      const btnTakePhoto = document.getElementById("btn-take-photo");
+      const photoPreview = document.getElementById("photo-preview");
+      const photoTimestamp = document.getElementById("photo-timestamp");
+      const progressSlider = document.getElementById("progress-slider");
+      const progressVal = document.getElementById("progress-val");
+      const progressDiffHint = document.getElementById("progress-diff-hint");
+      const btnSendReport = document.getElementById("btn-send-report");
+      const syncBanner = document.getElementById("sync-banner");
+      const phoneConnBadge = document.getElementById("phone-conn-badge");
+      const phoneLastReport = document.getElementById("phone-last-report");
+      const pinsLayer = document.getElementById("map-pins-layer");
+      const alertsList = document.getElementById("alerts-list");
+      const alertsCount = document.getElementById("alerts-count");
+      const thresholdSelect = document.getElementById("threshold-select");
+
       function renderPanel() {
         let cGreen = 0, cYellow = 0, cRed = 0;
         const alerts = [];
         pinsLayer.innerHTML = "";
 
-        works.forEach((w) => {
-          const st = getStatus(w);
+        demoWorks.forEach((w) => {
+          const st = getDemoStatus(w);
           const meta = statusMeta(st);
           if (st === "green") cGreen++;
           else if (st === "yellow") { cYellow++; alerts.push({ work: w, status: st }); }
@@ -1267,7 +1405,6 @@
           g.setAttribute("role", "button");
           g.setAttribute("aria-label", `${w.name}: ${meta.label}`);
 
-          // Pulso animado si es Escuela Los Girasoles recién actualizada a rojo
           if (w.id === "girasoles" && st === "red") {
             const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
             pulse.setAttribute("cx", w.x);
@@ -1288,7 +1425,6 @@
           circle.setAttribute("stroke-width", w.id === selectedId ? "3.5" : "2.5");
           g.appendChild(circle);
 
-          // Etiqueta corta para la obra protagonista (debajo del pin para no tapar otros puntos)
           if (w.id === "girasoles") {
             const lblBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
             lblBg.setAttribute("x", w.x - 68);
@@ -1318,19 +1454,16 @@
           pinsLayer.appendChild(g);
         });
 
-        // Actualizar KPIs
-        document.getElementById("kpi-total").textContent = works.length;
+        document.getElementById("kpi-total").textContent = demoWorks.length;
         document.getElementById("kpi-green").textContent = cGreen;
         document.getElementById("kpi-yellow").textContent = cYellow;
         document.getElementById("kpi-red").textContent = cRed;
 
-        // Detalle seleccionado
-        const sel = works.find((w) => w.id === selectedId) || works[0];
+        const sel = demoWorks.find((w) => w.id === selectedId) || demoWorks[0];
         document.getElementById("sel-name").textContent = sel.name;
         document.getElementById("sel-info").textContent = sel.note;
-        document.getElementById("sel-badge").outerHTML = badgeHTML(getStatus(sel)).replace('class="status-badge', 'id="sel-badge" class="status-badge');
+        document.getElementById("sel-badge").outerHTML = badgeHTML(getDemoStatus(sel)).replace('class="status-badge', 'id="sel-badge" class="status-badge');
 
-        // Ordenar alertas: rojas primero, protagonista arriba si aplica
         alerts.sort((a, b) => (a.status === "red" ? -1 : 1) - (b.status === "red" ? -1 : 1));
         alertsCount.textContent = `${alerts.length} activas`;
         alertsList.innerHTML = alerts.map((a) => {
@@ -1352,18 +1485,15 @@
         }).join("");
       }
 
-      // Interacciones del celular
       checks.forEach((chk) => {
         chk.addEventListener("change", () => {
-          const done = checks.filter((c) => c.checked).length;
-          checkCount.textContent = `${done}/4`;
+          checkCount.textContent = `${checks.filter((c) => c.checked).length}/4`;
         });
       });
 
       btnTakePhoto.addEventListener("click", () => {
-        photoTaken = true;
         const now = new Date();
-        photoTimestamp.textContent = `Hoy · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        photoTimestamp.textContent = `12 mar 2025 · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
         photoPreview.style.display = "flex";
         btnTakePhoto.textContent = "Foto agregada ✓";
       });
@@ -1382,7 +1512,6 @@
       }
       progressSlider.addEventListener("input", updateSliderUI);
 
-      // Enviar informe: Simula Offline -> Sincronizado -> Cambia semáforo en panel
       btnSendReport.addEventListener("click", () => {
         if (isSyncing) return;
         isSyncing = true;
@@ -1400,18 +1529,18 @@
           syncBanner.textContent = "✓ Sincronizado con el panel nacional.";
 
           const newReal = parseInt(progressSlider.value, 10);
-          const girasoles = works.find((w) => w.id === "girasoles");
+          const girasoles = demoWorks.find((w) => w.id === "girasoles");
           girasoles.real = newReal;
           girasoles.plan = 80;
           girasoles.daysAgo = 0;
           const diff = 80 - newReal;
-          girasoles.note = `Hoy · ${newReal}% real vs 80% plan (atraso de ${diff} pts)`;
+          girasoles.note = `12 mar 2025 · ${newReal}% real vs 80% plan (atraso de ${diff} pts)`;
           syncedDemo = true;
           selectedId = "girasoles";
 
-          const newSt = getStatus(girasoles);
-          phoneStatusBadge.outerHTML = badgeHTML(newSt).replace('class="status-badge', 'id="phone-status-badge" class="status-badge');
-          phoneLastReport.innerHTML = `Último reporte: <strong>Hoy</strong> (${newReal}% real vs 80% plan)`;
+          const newSt = getDemoStatus(girasoles);
+          document.getElementById("phone-status-badge").outerHTML = badgeHTML(newSt).replace('class="status-badge', 'id="phone-status-badge" class="status-badge');
+          phoneLastReport.innerHTML = `Último reporte: <strong>12 mar 2025</strong> (${newReal}% real vs 80% plan)`;
 
           renderPanel();
           isSyncing = false;
@@ -1419,7 +1548,6 @@
         }, 950);
       });
 
-      // Umbral configurable
       thresholdSelect.addEventListener("change", () => {
         redThreshold = parseInt(thresholdSelect.value, 10);
         document.getElementById("lbl-t2").textContent = redThreshold;
@@ -1428,17 +1556,14 @@
         renderPanel();
       });
 
-      // Modo presentación
       btnPresent.addEventListener("click", () => {
         const active = document.body.classList.toggle("present-mode");
         btnPresent.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      // Reiniciar demo
       function resetDemo() {
-        works = JSON.parse(JSON.stringify(INITIAL_WORKS));
+        demoWorks = JSON.parse(JSON.stringify(INITIAL_DEMO_WORKS));
         selectedId = "girasoles";
-        photoTaken = false;
         syncedDemo = false;
         isSyncing = false;
         btnSendReport.disabled = false;
@@ -1464,27 +1589,355 @@
         }
       });
 
-      // Modal de #portal
+      // =========================================================================
+      // VISTA #portal (LISTADO) Y #obra-<id> (FICHA)
+      // =========================================================================
+      const portalSearch = document.getElementById("portal-search");
+      const portalFilterStatus = document.getElementById("portal-filter-status");
+      const portalFilterCat = document.getElementById("portal-filter-cat");
+      const portalWorksList = document.getElementById("portal-works-list");
+      const portalResultsCount = document.getElementById("portal-results-count");
+
+      function renderPortalList() {
+        const q = (portalSearch.value || "").trim().toLowerCase();
+        const stFilter = portalFilterStatus.value;
+        const catFilter = portalFilterCat.value;
+
+        // Conteos totales de obras en curso
+        const inProg = portalWorks.filter((w) => w.inProgress);
+        document.getElementById("portal-cnt-green").textContent = inProg.filter((w) => w.status === "green").length;
+        document.getElementById("portal-cnt-yellow").textContent = inProg.filter((w) => w.status === "yellow").length;
+        document.getElementById("portal-cnt-red").textContent = inProg.filter((w) => w.status === "red").length;
+
+        const filtered = inProg.filter((w) => {
+          const matchText = !q || w.name.toLowerCase().includes(q) || w.municipality.toLowerCase().includes(q);
+          const matchSt = stFilter === "all" || w.status === stFilter;
+          const matchCat = catFilter === "all" || w.category === catFilter;
+          return matchText && matchSt && matchCat;
+        });
+
+        portalResultsCount.textContent = `Mostrando ${filtered.length} de ${inProg.length} obras en curso`;
+
+        if (filtered.length === 0) {
+          portalWorksList.innerHTML = `
+            <div class="card" style="text-align:center;color:var(--muted);">
+              No se encontraron obras con los filtros seleccionados.
+            </div>
+          `;
+          return;
+        }
+
+        portalWorksList.innerHTML = filtered.map((w) => {
+          const m = statusMeta(w.status);
+          return `
+            <a href="#obra-${w.id}" class="work-card ${w.featured ? "featured" : ""}">
+              <div class="work-card-top">
+                <div>
+                  ${w.featured ? '<div style="font-size:0.72rem;font-weight:700;color:var(--amber-text);margin-bottom:2px;">EJEMPLO DESTACADO DE LA PRESENTACIÓN</div>' : ''}
+                  <h2 style="font-size:1.05rem;color:var(--navy);">${w.name}</h2>
+                  <div class="work-tags">
+                    <span class="cat-tag">${w.category}</span>
+                    <span>${w.municipality}</span>
+                  </div>
+                </div>
+                ${badgeHTML(w.status)}
+              </div>
+
+              <div class="mini-bars">
+                <div>
+                  <div class="bar-row-label">
+                    <span>Avance real: <strong style="color:${m.color};">${w.real}%</strong></span>
+                    <span style="color:var(--blue);">Plan: ${w.plan}%</span>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <div class="bar-fill-real" style="width:${w.real}%;background:${m.color};"></div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      portalSearch.addEventListener("input", renderPortalList);
+      portalFilterStatus.addEventListener("change", renderPortalList);
+      portalFilterCat.addEventListener("change", renderPortalList);
+
+      // Ficha individual (#obra-<id>)
+      const detailContent = document.getElementById("detail-content");
+      document.getElementById("btn-back-portal").addEventListener("click", () => {
+        window.location.hash = "#portal";
+      });
+
+      function renderWorkDetail(workId) {
+        const w = portalWorks.find((item) => item.id === workId) || portalWorks[0];
+        const m = statusMeta(w.status);
+        const diff = w.real - w.plan;
+        const diffText = diff < 0 ? `${diff} puntos de atraso` : (diff === 0 ? "Al día con el plan" : `+${diff} puntos sobre el plan`);
+        const dotClass = w.status === "red" ? "dot-red" : (w.status === "yellow" ? "dot-yellow" : "dot-green");
+
+        detailContent.innerHTML = `
+          <div class="portal-hero" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--amber);letter-spacing:0.04em;">FICHA PÚBLICA · ${w.category.toUpperCase()}</span>
+              ${badgeHTML(w.status)}
+            </div>
+            <h1 id="detail-heading">${w.name}</h1>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:#CBD5E1;">Código ${w.code} · ${w.municipality}</p>
+          </div>
+
+          <section class="card" style="margin-bottom:14px;" aria-label="Comparativa de avance">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 style="font-size:1rem;color:var(--navy);">Avance físico frente al plan</h2>
+              <span style="font-size:0.82rem;font-weight:700;color:${m.color};">${diffText}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+              <div>
+                <div class="bar-row-label">
+                  <span>Avance real reportado</span>
+                  <span style="color:${m.color};">${w.real}%</span>
+                </div>
+                <div class="bar-track" role="progressbar" aria-valuenow="${w.real}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="bar-fill-real" style="width:${w.real}%;background:${m.color};"></div>
+                </div>
+              </div>
+              <div>
+                <div class="bar-row-label">
+                  <span>Avance planificado a la fecha</span>
+                  <span style="color:var(--blue);">${w.plan}%</span>
+                </div>
+                <div class="bar-track" role="progressbar" aria-valuenow="${w.plan}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="bar-fill-plan" style="width:${w.plan}%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" style="margin-bottom:14px;" aria-label="Información general">
+            <h2 style="font-size:1rem;color:var(--navy);">Información general (ejemplo)</h2>
+            <div class="info-grid">
+              <div class="info-box">
+                <div class="info-box-label">Última inspección</div>
+                <div class="info-box-val">${w.lastInspection} · Validada</div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">Presupuesto de ejemplo</div>
+                <div class="info-box-val">${w.budget}</div>
+              </div>
+              <div class="info-box" style="grid-column:1 / -1;">
+                <div class="info-box-label">Contratista asignado</div>
+                <div class="info-box-val">${w.contractor}</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" style="margin-bottom:14px;" aria-label="Hitos del cronograma">
+            <h2 style="font-size:1rem;color:var(--navy);">Hitos del cronograma</h2>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-dot dot-green" aria-hidden="true"></span>
+                <strong style="font-size:0.88rem;color:var(--navy);">1. Cimentación y replanteo</strong>
+                <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-dot dot-green" aria-hidden="true"></span>
+                <strong style="font-size:0.88rem;color:var(--navy);">2. Estructura principal</strong>
+                <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-dot ${dotClass}" aria-hidden="true"></span>
+                <strong style="font-size:0.88rem;color:var(--navy);">3. Ejecución de etapa actual</strong>
+                <div style="font-size:0.8rem;color:${m.color};font-weight:600;">${m.label} · ${w.real}% real vs ${w.plan}% plan</div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-dot dot-muted" aria-hidden="true"></span>
+                <strong style="font-size:0.88rem;color:var(--muted);">4. Recepción final y cierre</strong>
+                <div style="font-size:0.8rem;color:var(--muted);">Pendiente · 0%</div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" style="margin-bottom:14px;" aria-label="Galería de inspecciones">
+            <h2 style="font-size:1rem;color:var(--navy);">Evidencia fotográfica reciente</h2>
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 1">
+                  <rect width="100" height="64" rx="6" fill="#E2E8F0"/>
+                  <rect x="15" y="34" width="70" height="18" fill="#64748B"/>
+                  <rect x="22" y="20" width="12" height="14" fill="#0B2F5B"/>
+                  <rect x="66" y="20" width="12" height="14" fill="#0B2F5B"/>
+                </svg>
+                <div>Inspección #06<br>Base</div>
+              </div>
+              <div class="gallery-card">
+                <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 2">
+                  <rect width="100" height="64" rx="6" fill="#DBEAFE"/>
+                  <rect x="18" y="18" width="64" height="34" fill="#FFFFFF" stroke="#1F5FA8" stroke-width="2"/>
+                  <line x1="18" y1="35" x2="82" y2="35" stroke="#1F5FA8" stroke-width="2"/>
+                </svg>
+                <div>Inspección #10<br>Avance medio</div>
+              </div>
+              <div class="gallery-card">
+                <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 3">
+                  <rect width="100" height="64" rx="6" fill="#FEF3C7"/>
+                  <rect x="16" y="24" width="68" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
+                  <polygon points="12,24 50,10 88,24" fill="#F2A900"/>
+                </svg>
+                <div>Inspección #14<br>${w.lastInspection}</div>
+              </div>
+            </div>
+          </section>
+
+          <button type="button" id="btn-open-report-modal" class="btn btn-primary" style="width:100%;font-size:1rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+            </svg>
+            Reportar un problema (simulado)
+          </button>
+        `;
+
+        document.getElementById("btn-open-report-modal").addEventListener("click", openReportModal);
+      }
+
+      // Modal Reportar problema
       const modal = document.getElementById("report-modal");
-      const btnOpenModal = document.getElementById("btn-open-report-modal");
       const btnCloseModal = document.getElementById("btn-close-modal");
       const reportForm = document.getElementById("report-form");
       const repFeedback = document.getElementById("rep-feedback");
+      const btnSimAttach = document.getElementById("btn-sim-attach");
+      const simAttachName = document.getElementById("sim-attach-name");
+      let photoAttached = false;
 
-      btnOpenModal.addEventListener("click", () => {
+      function openReportModal() {
         repFeedback.style.display = "none";
+        photoAttached = false;
+        simAttachName.textContent = "Sin archivo adjunto";
+        document.getElementById("rep-desc").value = "";
         modal.classList.add("open");
+      }
+
+      btnSimAttach.addEventListener("click", () => {
+        photoAttached = true;
+        simAttachName.textContent = "evidencia_ciudadana_ejemplo.jpg (simulada)";
       });
+
       btnCloseModal.addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
       reportForm.addEventListener("submit", (e) => {
         e.preventDefault();
+        const ticket = "SEG-EJ-" + Math.floor(1000 + Math.random() * 9000);
+        repFeedback.innerHTML = `¡Reporte simulado registrado!<br>Número de seguimiento ficticio: <strong>${ticket}</strong>${photoAttached ? " (con foto adjunta)" : ""}.`;
         repFeedback.style.display = "block";
       });
 
-      // Inicializar UI
+      // =========================================================================
+      // VISTA #supervisor
+      // =========================================================================
+      const supQueueList = document.getElementById("sup-queue-list");
+      const supDetailCard = document.getElementById("sup-detail-card");
+      const supPendingCount = document.getElementById("sup-pending-count");
+      const supLiveMsg = document.getElementById("sup-live-msg");
+
+      function renderSupervisor() {
+        const pending = supQueue.filter((r) => r.state === "pending").length;
+        supPendingCount.textContent = pending;
+
+        supQueueList.innerHTML = supQueue.map((r) => {
+          const isSel = r.reportId === selectedSupId;
+          const stLabel = r.state === "approved" ? "Aprobado" : (r.state === "returned" ? "Devuelto" : "Pendiente");
+          return `
+            <button type="button" class="sup-queue-item ${isSel ? "selected" : ""}" data-sup-id="${r.reportId}">
+              <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;">
+                <strong style="color:var(--navy);font-size:0.94rem;">${r.workName}</strong>
+                <span style="font-size:0.76rem;font-weight:700;color:var(--blue);">${stLabel}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);">${r.reportId} · ${r.inspector} · Avance ${r.reportedReal}%</div>
+            </button>
+          `;
+        }).join("");
+
+        supQueueList.querySelectorAll(".sup-queue-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedSupId = btn.getAttribute("data-sup-id");
+            renderSupervisor();
+          });
+        });
+
+        const item = supQueue.find((r) => r.reportId === selectedSupId) || supQueue[0];
+        const m = statusMeta(item.newStatus);
+
+        supDetailCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--blue);">${item.reportId} · ${item.date}</span>
+              <h2 style="font-size:1.1rem;color:var(--navy);margin-top:2px;">${item.workName}</h2>
+            </div>
+            ${badgeHTML(item.newStatus)}
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:12px;align-items:center;background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--border);">
+            <svg width="72" height="54" viewBox="0 0 80 60" fill="none" aria-label="Foto adjunta del inspector">
+              <rect width="80" height="60" rx="6" fill="#DBEAFE"/>
+              <rect x="12" y="24" width="56" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
+              <polygon points="8,24 40,8 72,24" fill="#0B2F5B"/>
+              <rect x="20" y="32" width="12" height="12" fill="#F2A900"/>
+              <rect x="48" y="32" width="12" height="12" fill="#F2A900"/>
+            </svg>
+            <div style="font-size:0.84rem;">
+              <div><strong>Avance reportado:</strong> <span style="color:${m.color};font-weight:700;">${item.reportedReal}%</span> (Plan: ${item.plan}%)</div>
+              <div style="color:var(--muted);margin-top:2px;">${item.inspector}</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.86rem;color:var(--navy);">Observaciones de campo:</strong>
+            <p style="margin:4px 0 0;font-size:0.88rem;color:var(--charcoal);">${item.obs}</p>
+          </div>
+
+          <div class="form-group">
+            <label for="sup-comment">Comentario del supervisor (obligatorio al devolver)</label>
+            <input type="text" id="sup-comment" value="${item.comment}" placeholder="Ej. Adjuntar foto adicional del área norte..." />
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button type="button" id="btn-sup-approve" class="btn btn-amber" style="flex:1;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Aprobar informe
+            </button>
+            <button type="button" id="btn-sup-return" class="btn btn-outline" style="flex:1;">
+              Devolver con comentario
+            </button>
+          </div>
+        `;
+
+        document.getElementById("btn-sup-approve").addEventListener("click", () => {
+          item.state = "approved";
+          const targetWork = portalWorks.find((w) => w.id === item.workId);
+          if (targetWork) {
+            targetWork.real = item.reportedReal;
+            targetWork.status = item.newStatus;
+            targetWork.lastInspection = "12 mar 2025";
+          }
+          supLiveMsg.className = "sync-banner visible synced";
+          supLiveMsg.textContent = `✓ Informe ${item.reportId} aprobado. El estado de "${item.workName}" se actualizó en el Portal Ciudadano.`;
+          renderSupervisor();
+        });
+
+        document.getElementById("btn-sup-return").addEventListener("click", () => {
+          const commentVal = document.getElementById("sup-comment").value.trim() || "Se requiere aclaración en evidencia fotográfica.";
+          item.state = "returned";
+          item.comment = commentVal;
+          supLiveMsg.className = "sync-banner visible offline";
+          supLiveMsg.textContent = `Informe ${item.reportId} devuelto al inspector: "${commentVal}"`;
+          renderSupervisor();
+        });
+      }
+
+      // Inicializar
       updateSliderUI();
       renderPanel();
+      renderPortalList();
+      syncRoute();
     })();
   </script>
 </body>
