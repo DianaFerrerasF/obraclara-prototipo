@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ObraClara — Prototipo interactivo de automatización de inspecciones y seguimiento de obras públicas." />
+  <title>ObraClara · Cada obra, a la vista</title>
+  <style>
+    :root {
+      --navy: #0B2F5B;
+      --navy-dark: #072040;
+      --blue: #1F5FA8;
+      --blue-soft: #EFF6FF;
+      --amber: #F2A900;
+      --amber-text: #B26A00;
+      --amber-bg: #FEF3C7;
+      --bg: #F2F4F7;
+      --surface: #FFFFFF;
+      --charcoal: #1F2933;
+      --muted: #4B5563;
+      --border: #D1D5DB;
+
+      /* Semáforo (solo dentro de la app/panel) */
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --yellow: #B45309;
+      --yellow-bg: #FEF9C3;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+
+      --font-title: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(11, 47, 91, 0.08);
+      --base-size: 16px;
+    }
+
+    body.present-mode {
+      --base-size: 19px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-title {
+      font-family: var(--font-title);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    button, input, select, textarea, a {
+      font-family: inherit;
+    }
+
+    /* Accesibilidad: foco visible y objetivos táctiles >= 44px */
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--navy-dark);
+    }
+    .btn-amber:hover { background: #DDA000; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Topbar institucional */
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-slogan {
+      font-size: 0.85rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .academic-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Badges de semáforo (siempre icono + texto) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-green { background: var(--green-bg); color: var(--green); }
+    .status-yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .status-red { background: var(--red-bg); color: var(--red); }
+
+    /* Contenedor de vistas */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* =========================================================================
+       VISTA #demo (Split screen: Celular Inspector | Panel Autoridad)
+    ========================================================================= */
+    .demo-layout {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Marco de celular */
+    .phone-frame {
+      background: #111827;
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(11, 47, 91, 0.22);
+      border: 3px solid #374151;
+    }
+
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 700px;
+    }
+
+    .phone-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 16px 18px 14px;
+    }
+
+    .phone-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #14532D;
+      color: #DCFCE7;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .offline-pill.syncing {
+      background: #92400E;
+      color: #FEF3C7;
+    }
+
+    .phone-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .obra-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .obra-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Checklist táctil */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    /* Evidencia fotográfica simulada */
+    .photo-preview {
+      margin-top: 10px;
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-meta {
+      font-size: 0.78rem;
+      color: var(--charcoal);
+    }
+
+    /* Control de avance */
+    .progress-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .range-slider {
+      flex: 1;
+      height: 8px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .pct-box {
+      min-width: 64px;
+      text-align: center;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .sync-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-banner.visible { display: flex; }
+    .sync-banner.offline { background: var(--amber-bg); color: #92400E; border: 1px solid var(--amber); }
+    .sync-banner.synced { background: var(--green-bg); color: var(--green); border: 1px solid #86EFAC; }
+
+    /* Panel de la Autoridad (derecha) */
+    .panel-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--navy);
+    }
+
+    .kpi-card.kpi-green { border-left-color: var(--green); }
+    .kpi-card.kpi-yellow { border-left-color: var(--yellow); }
+    .kpi-card.kpi-red { border-left-color: var(--red); }
+
+    .kpi-num {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .kpi-green .kpi-num { color: var(--green); }
+    .kpi-yellow .kpi-num { color: var(--yellow); }
+    .kpi-red .kpi-num { color: var(--red); }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .map-container {
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .map-pin:hover {
+      transform: scale(1.18);
+    }
+
+    @keyframes pulse-alert {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-alert 1.4s ease-out infinite;
+    }
+
+    .rule-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--charcoal);
+    }
+
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    .alert-card {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+    }
+    .alert-card.alert-red {
+      background: var(--red-bg);
+      border-color: #FCA5A5;
+      border-left-color: var(--red);
+    }
+
+    .alert-card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .alert-card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       VISTA #portal (Mobile-first, ficha pública para QR)
+    ========================================================================= */
+    .portal-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .portal-hero {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .portal-hero h1 {
+      font-size: 1.35rem;
+      margin-top: 8px;
+    }
+
+    .compare-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bar-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill-real {
+      height: 100%;
+      background: var(--red);
+      border-radius: 999px;
+    }
+
+    .bar-fill-plan {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 3px solid var(--border);
+      padding-left: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -24px;
+      top: 3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid #FFFFFF;
+    }
+    .timeline-dot.dot-red { background: var(--red); }
+    .timeline-dot.dot-green { background: var(--green); }
+    .timeline-dot.dot-muted { background: #9CA3AF; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gallery-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .info-box-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .info-box-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Modal accesible */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 47, 91, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .form-group {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 12px 16px 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .demo-layout {
+        grid-template-columns: 1fr;
+      }
+      .phone-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .panel-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+      .demo-layout {
+        padding: 12px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR INSTITUCIONAL -->
+  <header class="topbar">
+    <div class="brand">
+      <!-- Logo SVG ObraClara (casco con visera en forma de ojo) -->
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M10 34C10 20.7 19.8 11 32 11C44.2 11 54 20.7 54 34H10Z" fill="#FFFFFF"/>
+        <rect x="28" y="7" width="8" height="16" rx="3" fill="#FFFFFF"/>
+        <rect x="6" y="32" width="52" height="6" rx="3" fill="#FFFFFF"/>
+        <path d="M14 42C19 36 25 34 32 34C39 34 45 36 50 42C45 48 39 50 32 50C25 50 19 48 14 42Z" fill="#F2A900"/>
+        <circle cx="32" cy="42" r="5" fill="#0B2F5B"/>
+        <circle cx="32" cy="42" r="2" fill="#FFFFFF"/>
+      </svg>
+      <div>
+        <div class="brand-title">ObraClara</div>
+        <div class="brand-slogan">Cada obra, a la vista.</div>
+      </div>
+      <span class="academic-pill">Datos de ejemplo · Prototipo académico</span>
+    </div>
+
+    <nav class="topbar-actions" aria-label="Controles de vista y demostración">
+      <a href="#demo" id="nav-demo" class="btn btn-ghost">Demo en vivo</a>
+      <a href="#portal" id="nav-portal" class="btn btn-ghost">Portal ciudadano</a>
+      <button type="button" id="btn-present-mode" class="btn btn-ghost" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+        Modo presentación
+      </button>
+      <button type="button" id="btn-reset-demo" class="btn btn-amber" title="Atajo: tecla R">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        Reiniciar demo (R)
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       VISTA 1: #demo (Pantalla dividida: Inspector + Panel de Autoridad)
+  ========================================================================= -->
+  <main id="view-demo" class="view" aria-labelledby="demo-heading">
+    <h1 id="demo-heading" class="sr-only" style="position:absolute;left:-9999px;">Demostración interactiva de ObraClara</h1>
+
+    <div class="demo-layout">
+      <!-- IZQUIERDA: CELULAR DEL INSPECTOR -->
+      <section aria-label="App móvil del inspector">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div class="phone-header-top">
+                <span class="font-title" style="font-weight:700;font-size:1.05rem;">ObraClara · Campo</span>
+                <span id="phone-conn-badge" class="offline-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+                  GPS Activo · Listo
+                </span>
+              </div>
+              <div style="font-size:0.78rem;color:#CBD5E1;">Visita asignada #14 · Modo sin conexión disponible</div>
+            </div>
+
+            <div class="phone-body">
+              <!-- Tarjeta de obra -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <div class="obra-title">Escuela Básica Los Girasoles</div>
+                    <div class="obra-meta">Código: OB-EJ-0418 · Zona Ejemplo</div>
+                  </div>
+                  <span id="phone-status-badge" class="status-badge status-green">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    A tiempo
+                  </span>
+                </div>
+                <div id="phone-last-report" style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:0.78rem;color:var(--muted);">
+                  Último reporte: <strong>hace 21 días</strong> (55% real vs 58% plan)
+                </div>
+              </div>
+
+              <!-- Checklist de 4 puntos -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h2 style="font-size:0.92rem;color:var(--navy);">1. Checklist de inspección</h2>
+                  <span id="check-count" style="font-size:0.78rem;font-weight:700;color:var(--blue);">0/4</span>
+                </div>
+                <div class="check-list">
+                  <label class="check-item"><input type="checkbox" class="insp-check" value="cimentacion"><span class="check-label">Cimentación y zapatas</span></label>
+                  <label class="check-item"><input type="checkbox" class="insp-check" value="estructura"><span class="check-label">Estructura y columnas</span></label>
+                  <label class="check-item"><input type="checkbox" class="insp-check" value="instalaciones"><span class="check-label">Instalaciones eléctricas/agua</span></label>
+                  <label class="check-item"><input type="checkbox" class="insp-check" value="seguridad"><span class="check-label">Seguridad en obra</span></label>
+                </div>
+              </div>
+
+              <!-- Foto + GPS -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h2 style="font-size:0.92rem;color:var(--navy);">2. Evidencia fotográfica</h2>
+                  <button type="button" id="btn-take-photo" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    Tomar foto
+                  </button>
+                </div>
+                <div id="photo-preview" class="photo-preview" style="display:none;">
+                  <!-- Ilustración SVG de foto de obra (sin dependencias de red) -->
+                  <svg width="64" height="48" viewBox="0 0 80 60" fill="none" aria-label="Foto de ejemplo de aula en construcción">
+                    <rect width="80" height="60" rx="6" fill="#DBEAFE"/>
+                    <rect x="12" y="24" width="56" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
+                    <polygon points="8,24 40,8 72,24" fill="#0B2F5B"/>
+                    <rect x="20" y="32" width="12" height="12" fill="#F2A900"/>
+                    <rect x="48" y="32" width="12" height="12" fill="#F2A900"/>
+                  </svg>
+                  <div class="photo-meta">
+                    <strong style="color:var(--navy);">Evidencia #01 capturada</strong><br>
+                    <span id="photo-timestamp">Fecha/hora</span><br>
+                    <span>GPS ficticio: 18.4800° N, 69.9300° O</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Avance real vs planificado -->
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h2 style="font-size:0.92rem;color:var(--navy);">3. Avance real observado</h2>
+                  <span style="font-size:0.78rem;color:var(--muted);">Plan a hoy: <strong style="color:var(--navy);">80%</strong></span>
+                </div>
+                <div class="progress-input-row">
+                  <input type="range" id="progress-slider" class="range-slider" min="0" max="100" value="62" aria-label="Porcentaje de avance real observado" />
+                  <span id="progress-val" class="pct-box">62%</span>
+                </div>
+                <div id="progress-diff-hint" style="font-size:0.78rem;color:var(--red);font-weight:600;margin-top:4px;">
+                  Diferencia frente al plan: -18 puntos
+                </div>
+              </div>
+
+              <!-- Estado de sincronización -->
+              <div id="sync-banner" class="sync-banner" role="status" aria-live="polite"></div>
+
+              <!-- Botón Enviar informe -->
+              <button type="button" id="btn-send-report" class="btn btn-amber" style="width:100%;font-size:0.98rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/>
+                </svg>
+                Enviar informe
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DERECHA: PANEL DE LA AUTORIDAD -->
+      <section class="panel-col" aria-label="Panel de control para autoridades">
+        <!-- Contadores -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div id="kpi-total" class="kpi-num">9</div>
+            <div class="kpi-label">Obras monitoreadas</div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div id="kpi-green" class="kpi-num">6</div>
+            <div class="kpi-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              A tiempo
+            </div>
+          </div>
+          <div class="kpi-card kpi-yellow">
+            <div id="kpi-yellow" class="kpi-num">2</div>
+            <div class="kpi-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              En riesgo
+            </div>
+          </div>
+          <div class="kpi-card kpi-red">
+            <div id="kpi-red" class="kpi-num">1</div>
+            <div class="kpi-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              Atrasadas
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-main-grid">
+          <!-- Mapa esquemático RD en SVG -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h2 style="font-size:1.05rem;color:var(--navy);">Mapa Nacional de Seguimiento</h2>
+                <p style="margin:2px 0 0;font-size:0.8rem;color:var(--muted);">Haz clic en cualquier obra para ver su estado en tiempo real.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="status-badge status-green">A tiempo</span>
+                <span class="status-badge status-yellow">En riesgo</span>
+                <span class="status-badge status-red">Atrasada</span>
+              </div>
+            </div>
+
+            <div class="map-container">
+              <!-- Mapa esquemático de República Dominicana dibujado en SVG -->
+              <svg id="rd-map" class="map-svg" viewBox="0 0 640 360" role="img" aria-label="Mapa esquemático de la República Dominicana con 9 obras de ejemplo">
+                <title>Mapa esquemático de República Dominicana — Obras monitoreadas</title>
+                <!-- Silueta estilizada de RD -->
+                <path d="M98,142 L135,105 L195,88 L268,78 L345,84 L420,104 L490,130 L562,162 L585,186 L565,204 L518,214 L468,216 L418,224 L375,246 L342,240 L292,254 L250,285 L228,318 L195,308 L182,272 L152,248 L112,232 L92,195 Z"
+                      fill="#DBEAFE" stroke="#1F5FA8" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Lago Enriquillo esquemático -->
+                <ellipse cx="145" cy="222" rx="18" ry="8" fill="#93C5FD" opacity="0.65"/>
+                <!-- Etiqueta discreta del mapa -->
+                <text x="20" y="340" font-size="11" fill="#4B5563" font-family="Inter, system-ui, sans-serif">Mapa esquemático ilustrativo · 9 obras de ejemplo</text>
+                <!-- Los pines se renderizan por JS -->
+                <g id="map-pins-layer"></g>
+              </svg>
+            </div>
+
+            <!-- Detalle de obra seleccionada -->
+            <div id="map-selected-detail" style="margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);font-size:0.84rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong id="sel-name" style="color:var(--navy);">Escuela Básica Los Girasoles</strong>
+                <span id="sel-info" style="color:var(--muted);margin-left:8px;">Último reporte: hace 21 días · 55% vs 58% plan</span>
+              </div>
+              <span id="sel-badge" class="status-badge status-green">A tiempo</span>
+            </div>
+
+            <!-- Regla del semáforo configurable -->
+            <div class="rule-bar">
+              <span>
+                <strong>Regla del semáforo (configurable):</strong>
+                ≤ <span id="lbl-t1">5</span> pts = A tiempo ·
+                <span id="lbl-t1b">6</span>–<span id="lbl-t2">15</span> pts = En riesgo ·
+                &gt; <span id="lbl-t2b">15</span> pts = Atrasada
+              </span>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);">
+                Umbral rojo:
+                <select id="threshold-select" style="min-height:36px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);">
+                  <option value="15" selected>Más de 15 pts (estándar)</option>
+                  <option value="10">Más de 10 pts (estricto)</option>
+                  <option value="20">Más de 20 pts (flexible)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Centro de Alertas -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="font-size:1.05rem;color:var(--navy);">Centro de Alertas</h2>
+              <span id="alerts-count" style="font-size:0.8rem;font-weight:700;color:var(--amber-text);">3 activas</span>
+            </div>
+            <p style="margin:2px 0 0;font-size:0.8rem;color:var(--muted);">Avisos automáticos cuando una obra supera los umbrales del cronograma.</p>
+            <div id="alerts-list" class="alerts-list" role="region" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       VISTA 2: #portal (Mobile-first, Ficha ciudadana para el código QR)
+  ========================================================================= -->
+  <main id="view-portal" class="view" aria-labelledby="portal-heading">
+    <div class="portal-wrap">
+      <div class="portal-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--amber);letter-spacing:0.04em;">PORTAL CIUDADANO · FICHA PÚBLICA</span>
+          <span class="status-badge status-red">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Atrasada
+          </span>
+        </div>
+        <h1 id="portal-heading">Escuela Básica Los Girasoles</h1>
+        <p style="margin:6px 0 0;font-size:0.86rem;color:#CBD5E1;">Código OB-EJ-0418 · Educación Pública · Municipio de Ejemplo</p>
+      </div>
+
+      <!-- Comparativa de avance -->
+      <section class="card" aria-label="Comparativa de avance">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:1rem;color:var(--navy);">Avance físico frente al plan</h2>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--red);">-18 puntos de atraso</span>
+        </div>
+
+        <div class="compare-bars">
+          <div>
+            <div class="bar-row-label">
+              <span>Avance real reportado</span>
+              <span style="color:var(--red);">62%</span>
+            </div>
+            <div class="bar-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Avance real 62%">
+              <div class="bar-fill-real" style="width:62%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="bar-row-label">
+              <span>Avance planificado a hoy</span>
+              <span style="color:var(--blue);">80%</span>
+            </div>
+            <div class="bar-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Avance planificado 80%">
+              <div class="bar-fill-plan" style="width:80%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Datos clave (ficticios) -->
+      <section class="card" aria-label="Datos generales de la obra">
+        <h2 style="font-size:1rem;color:var(--navy);">Información general (ejemplo)</h2>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-box-label">Última inspección</div>
+            <div class="info-box-val">Hoy · Validada en campo</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Presupuesto de ejemplo</div>
+            <div class="info-box-val">RD$ 42.5M (60% ejecutado)</div>
+          </div>
+          <div class="info-box" style="grid-column:1 / -1;">
+            <div class="info-box-label">Contratista asignado</div>
+            <div class="info-box-val">Constructora Ejemplo S.R.L.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Línea de tiempo de hitos -->
+      <section class="card" aria-label="Cronograma de hitos">
+        <h2 style="font-size:1rem;color:var(--navy);">Hitos del cronograma</h2>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-dot dot-green" aria-hidden="true"></span>
+            <strong style="font-size:0.88rem;color:var(--navy);">1. Cimentación y zapatas</strong>
+            <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot dot-green" aria-hidden="true"></span>
+            <strong style="font-size:0.88rem;color:var(--navy);">2. Estructura y columnas</strong>
+            <div style="font-size:0.8rem;color:var(--green);font-weight:600;">Completado · 100%</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot dot-red" aria-hidden="true"></span>
+            <strong style="font-size:0.88rem;color:var(--navy);">3. Techado e instalaciones</strong>
+            <div style="font-size:0.8rem;color:var(--red);font-weight:600;">En atraso · 62% real vs 80% plan</div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot dot-muted" aria-hidden="true"></span>
+            <strong style="font-size:0.88rem;color:var(--muted);">4. Acabados y entrega</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">Pendiente · 0%</div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Galería de 3 fotos de ejemplo -->
+      <section class="card" aria-label="Galería de inspecciones">
+        <h2 style="font-size:1rem;color:var(--navy);">Evidencia fotográfica reciente</h2>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 1: zapatas">
+              <rect width="100" height="64" rx="6" fill="#E2E8F0"/>
+              <rect x="15" y="34" width="70" height="18" fill="#64748B"/>
+              <rect x="22" y="20" width="12" height="14" fill="#0B2F5B"/>
+              <rect x="66" y="20" width="12" height="14" fill="#0B2F5B"/>
+            </svg>
+            <div>Inspección #06<br>Zapatas</div>
+          </div>
+          <div class="gallery-card">
+            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 2: estructura">
+              <rect width="100" height="64" rx="6" fill="#DBEAFE"/>
+              <rect x="18" y="18" width="64" height="34" fill="#FFFFFF" stroke="#1F5FA8" stroke-width="2"/>
+              <line x1="18" y1="35" x2="82" y2="35" stroke="#1F5FA8" stroke-width="2"/>
+            </svg>
+            <div>Inspección #10<br>Columnas</div>
+          </div>
+          <div class="gallery-card">
+            <svg width="100%" height="64" viewBox="0 0 100 64" fill="none" aria-label="Foto ejemplo 3: módulo B">
+              <rect width="100" height="64" rx="6" fill="#FEF3C7"/>
+              <rect x="16" y="24" width="68" height="28" fill="#FFFFFF" stroke="#0B2F5B" stroke-width="2"/>
+              <polygon points="12,24 50,10 88,24" fill="#F2A900"/>
+            </svg>
+            <div>Inspección #14<br>Techado (hoy)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Botón simulado Reportar un problema -->
+      <button type="button" id="btn-open-report-modal" class="btn btn-primary" style="width:100%;font-size:1rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+        </svg>
+        Reportar un problema (simulado)
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal Reportar problema en #portal -->
+  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h2 id="modal-title" style="font-size:1.15rem;color:var(--navy);">Reportar incidencia ciudadana</h2>
+      <p style="margin:4px 0 0;font-size:0.84rem;color:var(--muted);">Simulación académica: este formulario no envía datos reales.</p>
+      <form id="report-form">
+        <div class="form-group">
+          <label for="rep-type">Tipo de observación</label>
+          <select id="rep-type">
+            <option>Obra detenida sin personal</option>
+            <option>Falta de señalización o seguridad</option>
+            <option>Atraso visible en el cronograma</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rep-desc">Descripción breve</label>
+          <textarea id="rep-desc" rows="3" placeholder="Describe brevemente lo observado..."></textarea>
+        </div>
+        <div id="rep-feedback" style="display:none;margin-top:10px;padding:10px;border-radius:8px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:0.86rem;">
+          ¡Reporte simulado registrado! En el sistema real, esto notificaría al supervisor asignado.
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" id="btn-close-modal" class="btn btn-outline">Cerrar</button>
+          <button type="submit" class="btn btn-amber">Enviar reporte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer-note">
+    ObraClara · "Cada obra, a la vista." · Datos de ejemplo · Prototipo académico (Equipo Terrun)
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Datos ficticios iniciales de las 9 obras en el mapa
+      const INITIAL_WORKS = [
+        { id: "girasoles", name: "Escuela Básica Los Girasoles", x: 385, y: 195, real: 55, plan: 58, daysAgo: 21, note: "Último reporte hace 21 días (55% vs 58% plan)" },
+        { id: "norte1", name: "Centro de Salud Norte (Ej.)", x: 245, y: 112, real: 84, plan: 85, daysAgo: 2, note: "En tiempo · 84% vs 85% plan" },
+        { id: "norte2", name: "Tramo Vial Cibao (Ej.)", x: 315, y: 128, real: 70, plan: 80, daysAgo: 4, note: "En riesgo · 70% vs 80% plan (-10 pts)" },
+        { id: "este1", name: "Acueducto Este (Ej.)", x: 485, y: 175, real: 91, plan: 90, daysAgo: 1, note: "En tiempo · 91% vs 90% plan" },
+        { id: "este2", name: "Liceo Costa Azul (Ej.)", x: 538, y: 190, real: 62, plan: 65, daysAgo: 3, note: "En tiempo · 62% vs 65% plan" },
+        { id: "sur1", name: "Puente Río Claro (Ej.)", x: 265, y: 218, real: 42, plan: 64, daysAgo: 12, note: "Atrasada · 42% vs 64% plan (-22 pts)" },
+        { id: "sur2", name: "Parque Municipal Sur (Ej.)", x: 215, y: 270, real: 75, plan: 75, daysAgo: 2, note: "En tiempo · 75% vs 75% plan" },
+        { id: "oeste1", name: "Estancia Infantil Valle (Ej.)", x: 160, y: 162, real: 58, plan: 68, daysAgo: 6, note: "En riesgo · 58% vs 68% plan (-10 pts)" },
+        { id: "central1", name: "Polideportivo Central (Ej.)", x: 340, y: 172, real: 88, plan: 86, daysAgo: 1, note: "En tiempo · 88% vs 86% plan" }
+      ];
+
+      let works = JSON.parse(JSON.stringify(INITIAL_WORKS));
+      let selectedId = "girasoles";
+      let redThreshold = 15;
+      let yellowThreshold = 5;
+      let photoTaken = false;
+      let isSyncing = false;
+      let syncedDemo = false;
+
+      // Elementos del DOM
+      const viewDemo = document.getElementById("view-demo");
+      const viewPortal = document.getElementById("view-portal");
+      const navDemo = document.getElementById("nav-demo");
+      const navPortal = document.getElementById("nav-portal");
+      const btnPresent = document.getElementById("btn-present-mode");
+      const btnReset = document.getElementById("btn-reset-demo");
+
+      const checks = Array.from(document.querySelectorAll(".insp-check"));
+      const checkCount = document.getElementById("check-count");
+      const btnTakePhoto = document.getElementById("btn-take-photo");
+      const photoPreview = document.getElementById("photo-preview");
+      const photoTimestamp = document.getElementById("photo-timestamp");
+      const progressSlider = document.getElementById("progress-slider");
+      const progressVal = document.getElementById("progress-val");
+      const progressDiffHint = document.getElementById("progress-diff-hint");
+      const btnSendReport = document.getElementById("btn-send-report");
+      const syncBanner = document.getElementById("sync-banner");
+      const phoneConnBadge = document.getElementById("phone-conn-badge");
+      const phoneStatusBadge = document.getElementById("phone-status-badge");
+      const phoneLastReport = document.getElementById("phone-last-report");
+
+      const pinsLayer = document.getElementById("map-pins-layer");
+      const alertsList = document.getElementById("alerts-list");
+      const alertsCount = document.getElementById("alerts-count");
+      const thresholdSelect = document.getElementById("threshold-select");
+
+      // Navegación por hash (#demo / #portal)
+      function syncRoute() {
+        const hash = window.location.hash || "#demo";
+        const isPortal = hash.toLowerCase() === "#portal";
+        viewDemo.classList.toggle("active", !isPortal);
+        viewPortal.classList.toggle("active", isPortal);
+        navDemo.style.background = !isPortal ? "rgba(242,169,0,0.22)" : "rgba(255,255,255,0.12)";
+        navPortal.style.background = isPortal ? "rgba(242,169,0,0.22)" : "rgba(255,255,255,0.12)";
+        btnReset.style.display = isPortal ? "none" : "inline-flex";
+      }
+      window.addEventListener("hashchange", syncRoute);
+      syncRoute();
+
+      // Clasificación por semáforo según regla configurable
+      function getStatus(work) {
+        const diff = work.plan - work.real;
+        if (diff > redThreshold) return "red";
+        if (diff > yellowThreshold) return "yellow";
+        return "green";
+      }
+
+      function statusMeta(status) {
+        if (status === "red") return { label: "Atrasada", cls: "status-red", color: "#B91C1C" };
+        if (status === "yellow") return { label: "En riesgo", cls: "status-yellow", color: "#B45309" };
+        return { label: "A tiempo", cls: "status-green", color: "#15803D" };
+      }
+
+      function badgeHTML(status) {
+        const m = statusMeta(status);
+        let icon = '<path d="M20 6 9 17l-5-5"/>';
+        if (status === "yellow") icon = '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>';
+        if (status === "red") icon = '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+        return `<span class="status-badge ${m.cls}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">${icon}</svg>${m.label}</span>`;
+      }
+
+      // Render del mapa, KPIs y alertas
+      function renderPanel() {
+        let cGreen = 0, cYellow = 0, cRed = 0;
+        const alerts = [];
+        pinsLayer.innerHTML = "";
+
+        works.forEach((w) => {
+          const st = getStatus(w);
+          const meta = statusMeta(st);
+          if (st === "green") cGreen++;
+          else if (st === "yellow") { cYellow++; alerts.push({ work: w, status: st }); }
+          else { cRed++; alerts.push({ work: w, status: st }); }
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", "map-pin");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", `${w.name}: ${meta.label}`);
+
+          // Pulso animado si es Escuela Los Girasoles recién actualizada a rojo
+          if (w.id === "girasoles" && st === "red") {
+            const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            pulse.setAttribute("cx", w.x);
+            pulse.setAttribute("cy", w.y);
+            pulse.setAttribute("r", "12");
+            pulse.setAttribute("fill", meta.color);
+            pulse.setAttribute("class", "pin-pulse");
+            g.appendChild(pulse);
+          }
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", w.x);
+          circle.setAttribute("cy", w.y);
+          circle.setAttribute("r", w.id === selectedId ? "13" : "10");
+          circle.setAttribute("fill", meta.color);
+          circle.setAttribute("stroke", w.id === selectedId ? "#F2A900" : "#FFFFFF");
+          circle.setAttribute("stroke-width", w.id === selectedId ? "3.5" : "2.5");
+          g.appendChild(circle);
+
+          // Etiqueta corta para la obra protagonista
+          if (w.id === "girasoles") {
+            const lblBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            lblBg.setAttribute("x", w.x - 74);
+            lblBg.setAttribute("y", w.y - 34);
+            lblBg.setAttribute("width", "148");
+            lblBg.setAttribute("height", "19");
+            lblBg.setAttribute("rx", "5");
+            lblBg.setAttribute("fill", "#0B2F5B");
+            g.appendChild(lblBg);
+
+            const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            lbl.setAttribute("x", w.x);
+            lbl.setAttribute("y", w.y - 21);
+            lbl.setAttribute("text-anchor", "middle");
+            lbl.setAttribute("font-size", "10");
+            lbl.setAttribute("font-weight", "700");
+            lbl.setAttribute("fill", "#FFFFFF");
+            lbl.textContent = "Esc. Los Girasoles";
+            g.appendChild(lbl);
+          }
+
+          g.addEventListener("click", () => { selectedId = w.id; renderPanel(); });
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectedId = w.id; renderPanel(); }
+          });
+
+          pinsLayer.appendChild(g);
+        });
+
+        // Actualizar KPIs
+        document.getElementById("kpi-total").textContent = works.length;
+        document.getElementById("kpi-green").textContent = cGreen;
+        document.getElementById("kpi-yellow").textContent = cYellow;
+        document.getElementById("kpi-red").textContent = cRed;
+
+        // Detalle seleccionado
+        const sel = works.find((w) => w.id === selectedId) || works[0];
+        document.getElementById("sel-name").textContent = sel.name;
+        document.getElementById("sel-info").textContent = sel.note;
+        document.getElementById("sel-badge").outerHTML = badgeHTML(getStatus(sel)).replace('class="status-badge', 'id="sel-badge" class="status-badge');
+
+        // Ordenar alertas: rojas primero, protagonista arriba si aplica
+        alerts.sort((a, b) => (a.status === "red" ? -1 : 1) - (b.status === "red" ? -1 : 1));
+        alertsCount.textContent = `${alerts.length} activas`;
+        alertsList.innerHTML = alerts.map((a) => {
+          const diff = a.work.plan - a.work.real;
+          const isRed = a.status === "red";
+          return `
+            <div class="alert-card ${isRed ? "alert-red" : ""}">
+              <div class="alert-card-title">
+                <span>${a.work.name}</span>
+                ${badgeHTML(a.status)}
+              </div>
+              <div class="alert-card-desc">
+                ${a.work.id === "girasoles" && syncedDemo
+                  ? `<strong>Atraso de ${diff} puntos frente al plan</strong> (${a.work.real}% real vs ${a.work.plan}% planificado)`
+                  : `Diferencia de ${diff} puntos frente al plan (${a.work.real}% vs ${a.work.plan}%)`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Interacciones del celular
+      checks.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const done = checks.filter((c) => c.checked).length;
+          checkCount.textContent = `${done}/4`;
+        });
+      });
+
+      btnTakePhoto.addEventListener("click", () => {
+        photoTaken = true;
+        const now = new Date();
+        photoTimestamp.textContent = `Hoy · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        photoPreview.style.display = "flex";
+        btnTakePhoto.textContent = "Foto agregada ✓";
+      });
+
+      function updateSliderUI() {
+        const val = parseInt(progressSlider.value, 10);
+        progressVal.textContent = `${val}%`;
+        const diff = 80 - val;
+        if (diff > 0) {
+          progressDiffHint.textContent = `Diferencia frente al plan: -${diff} puntos`;
+          progressDiffHint.style.color = diff > redThreshold ? "var(--red)" : (diff > yellowThreshold ? "var(--yellow)" : "var(--green)");
+        } else {
+          progressDiffHint.textContent = `En tiempo (+${Math.abs(diff)} puntos sobre el plan)`;
+          progressDiffHint.style.color = "var(--green)";
+        }
+      }
+      progressSlider.addEventListener("input", updateSliderUI);
+
+      // Enviar informe: Simula Offline -> Sincronizado -> Cambia semáforo en panel
+      btnSendReport.addEventListener("click", () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        btnSendReport.disabled = true;
+
+        phoneConnBadge.classList.add("syncing");
+        phoneConnBadge.textContent = "Sin conexión · Guardando local";
+        syncBanner.className = "sync-banner visible offline";
+        syncBanner.textContent = "Sin conexión → guardado en el teléfono. Esperando señal...";
+
+        setTimeout(() => {
+          phoneConnBadge.classList.remove("syncing");
+          phoneConnBadge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> Sincronizado';
+          syncBanner.className = "sync-banner visible synced";
+          syncBanner.textContent = "✓ Sincronizado con el panel nacional.";
+
+          const newReal = parseInt(progressSlider.value, 10);
+          const girasoles = works.find((w) => w.id === "girasoles");
+          girasoles.real = newReal;
+          girasoles.plan = 80;
+          girasoles.daysAgo = 0;
+          const diff = 80 - newReal;
+          girasoles.note = `Hoy · ${newReal}% real vs 80% plan (atraso de ${diff} pts)`;
+          syncedDemo = true;
+          selectedId = "girasoles";
+
+          const newSt = getStatus(girasoles);
+          phoneStatusBadge.outerHTML = badgeHTML(newSt).replace('class="status-badge', 'id="phone-status-badge" class="status-badge');
+          phoneLastReport.innerHTML = `Último reporte: <strong>Hoy</strong> (${newReal}% real vs 80% plan)`;
+
+          renderPanel();
+          isSyncing = false;
+          btnSendReport.disabled = false;
+        }, 950);
+      });
+
+      // Umbral configurable
+      thresholdSelect.addEventListener("change", () => {
+        redThreshold = parseInt(thresholdSelect.value, 10);
+        document.getElementById("lbl-t2").textContent = redThreshold;
+        document.getElementById("lbl-t2b").textContent = redThreshold;
+        updateSliderUI();
+        renderPanel();
+      });
+
+      // Modo presentación
+      btnPresent.addEventListener("click", () => {
+        const active = document.body.classList.toggle("present-mode");
+        btnPresent.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      // Reiniciar demo
+      function resetDemo() {
+        works = JSON.parse(JSON.stringify(INITIAL_WORKS));
+        selectedId = "girasoles";
+        photoTaken = false;
+        syncedDemo = false;
+        isSyncing = false;
+        btnSendReport.disabled = false;
+        checks.forEach((c) => { c.checked = false; });
+        checkCount.textContent = "0/4";
+        photoPreview.style.display = "none";
+        btnTakePhoto.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Tomar foto';
+        progressSlider.value = 62;
+        updateSliderUI();
+        syncBanner.className = "sync-banner";
+        syncBanner.textContent = "";
+        phoneConnBadge.className = "offline-pill";
+        phoneConnBadge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> GPS Activo · Listo';
+        document.getElementById("phone-status-badge").outerHTML = badgeHTML("green").replace('class="status-badge', 'id="phone-status-badge" class="status-badge');
+        phoneLastReport.innerHTML = 'Último reporte: <strong>hace 21 días</strong> (55% real vs 58% plan)';
+        renderPanel();
+      }
+
+      btnReset.addEventListener("click", resetDemo);
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "r" || e.key === "R") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+          resetDemo();
+        }
+      });
+
+      // Modal de #portal
+      const modal = document.getElementById("report-modal");
+      const btnOpenModal = document.getElementById("btn-open-report-modal");
+      const btnCloseModal = document.getElementById("btn-close-modal");
+      const reportForm = document.getElementById("report-form");
+      const repFeedback = document.getElementById("rep-feedback");
+
+      btnOpenModal.addEventListener("click", () => {
+        repFeedback.style.display = "none";
+        modal.classList.add("open");
+      });
+      btnCloseModal.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+      reportForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        repFeedback.style.display = "block";
+      });
+
+      // Inicializar UI
+      updateSliderUI();
+      renderPanel();
+    })();
+  </script>
+</body>
+</html>
